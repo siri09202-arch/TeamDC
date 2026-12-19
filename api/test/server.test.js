@@ -32,7 +32,13 @@ test('level uploads persist blobs and make the chart discoverable', async (t) =>
   })
 
   const server = app.listen(0)
-  t.after(() => new Promise((resolve) => server.close(resolve)))
+  t.after(
+    () =>
+      new Promise((resolve) => {
+        server.close(resolve)
+        server.closeAllConnections()
+      }),
+  )
   await once(server, 'listening')
   const baseUrl = `http://127.0.0.1:${server.address().port}`
 
@@ -41,6 +47,13 @@ test('level uploads persist blobs and make the chart discoverable', async (t) =>
   const info = await infoResponse.json()
   assert.ok(info.creates.some(({ type }) => type === 'upload'))
   assert.equal(info.creates[0].options.length, 6)
+  const emptyListResponse = await fetch(`${baseUrl}/sonolus/levels/list`)
+  assert.equal((await emptyListResponse.json()).items.length, 0)
+  const deletedLevelResponse = await fetch(
+    `${baseUrl}/sonolus/levels/UnCh-334e2d71b0d64ff3af76869871d9af1d`,
+  )
+  assert.equal(deletedLevelResponse.status, 404)
+  await deletedLevelResponse.arrayBuffer()
 
   const files = {
     cover: Buffer.from('cover image'),
@@ -92,9 +105,8 @@ test('level uploads persist blobs and make the chart discoverable', async (t) =>
   const listResponse = await fetch(`${baseUrl}/sonolus/levels/list`)
   assert.equal(listResponse.status, 200)
   const list = await listResponse.json()
-  assert.equal(list.items.length, 9)
+  assert.equal(list.items.length, 1)
   assert.equal(list.items[0].title, 'New chart')
-  assert.equal(list.items[1].name, 'UnCh-334e2d71b0d64ff3af76869871d9af1d')
 
   const detailResponse = await fetch(`${baseUrl}/sonolus/levels/${response.shouldNavigateToItem}`)
   assert.equal(detailResponse.status, 200)
@@ -102,6 +114,11 @@ test('level uploads persist blobs and make the chart discoverable', async (t) =>
   assert.equal(detail.item.source, 'https://teamdc.example')
   assert.equal(detail.item.data.hash, options.data)
   assert.equal(await store.getJson(`pending/${created.key}.json`), null)
+  const engineAssetResponse = await fetch(
+    `${baseUrl}/sonolus/repository/${detail.item.engine.playData.hash}`,
+  )
+  assert.equal(engineAssetResponse.status, 200)
+  await engineAssetResponse.arrayBuffer()
 
   const staticAssetResponse = await fetch(`${baseUrl}/sonolus/skins/list`)
   assert.equal(staticAssetResponse.status, 200)
@@ -110,8 +127,8 @@ test('level uploads persist blobs and make the chart discoverable', async (t) =>
   const staticLevelResponse = await fetch(
     `${baseUrl}/sonolus/levels/UnCh-334e2d71b0d64ff3af76869871d9af1d`,
   )
-  assert.equal(staticLevelResponse.status, 200)
-  assert.equal((await staticLevelResponse.json()).item.name, 'UnCh-334e2d71b0d64ff3af76869871d9af1d')
+  assert.equal(staticLevelResponse.status, 404)
+  await staticLevelResponse.arrayBuffer()
 })
 
 test('uploads reject files whose bytes do not match their SHA-1 names', async () => {

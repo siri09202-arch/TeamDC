@@ -1,0 +1,169 @@
+{
+  "engine": {
+    "name": "NextRUSH_P",
+    "source": "https://untitledcharts.com",
+    "version": 13,
+    "title": "Next RUSH",
+    "subtitle": "Next RUSH",
+    "author": "Hyeon2#7895",
+    "tags": [],
+    "skin": {
+      "name": "NR-V3-S1-JP",
+      "source": "https://untitledcharts.com",
+      "version": 4,
+      "title": "v3 Skin 01",
+      "subtitle": "Next RUSH+",
+      "author": "Hyeon2#7895",
+      "tags": [],
+      "thumbnail": {
+        "hash": "1059334bcd8455f8751e05aa2b4939f61416f6d5",
+        "url": "/sonolus/repository/1059334bcd8455f8751e05aa2b4939f61416f6d5"
+      },
+      "data": {
+        "hash": "f2a2e883815af273b55147744208a10956f99447",
+        "url": "/sonolus/repository/f2a2e883815af273b55147744208a10956f99447"
+      },
+      "texture": {
+        "hash": "8f6a02deda0fbeff52faa95ddbf43bc8b2e1ac09",
+        "url": "/sonolus/repository/8f6a02deda0fbeff52faa95ddbf43bc8b2e1ac09"
+      }
+    },
+    "background": {
+      "name": "PLEASE-SELECT",
+      "source": "https://untitledcharts.com",
+      "version": 2,
+      "title": "背景の選択",
+      "subtitle": "設定で背景を選択してください。",
+      "author": "Burrito#1000",
+      "tags": [],
+      "thumbnail": {
+        "hash": "5ee3d76beeeede48f960d7b755e7db73f9e987ea",
+        "url": "/sonolus/repository/5ee3d76beeeede48f960d7b755e7db73f9e987ea"
+      },
+      "data": {
+        "hash": "4d7020f8fb3251a80397d9a1739f1ff6eac3c6d6",
+        "url": "/sonolus/repository/4d7020f8fb3251a80397d9a1739f1ff6eac3c6d6"
+      },
+      "image": {
+        "hash": "87bd050e954a3c17c8ecfe41305400fee0b671f5",
+        "url": "/sonolus/repository/87bd050e954a3c17c8ecfe41305400fee0b671f5"
+      },
+      "configuration": {
+        "hash": "8fe90c912d7fd00faa990029ff654846456aa6cd",
+        "url": "/sonolus/repository/8fe90c912d7fd00faa990029ff654846456aa6cd"
+      }
+    },
+    "effect": {
+      "name": "unch-next-rush-1",
+      "source": "https://untitledcharts.com",
+      "version": 5,
+      "title": "Next RUSH 01",
+      "subtitle": "Next RUSH",
+      "author": "Hyeon2#7895",
+      "tags": [],
+      "thumbnail": {
+        "hash": "e5f439916eac9bbd316276e20aed999993653560",
+        "url": "/sonolus/repository/e5f439916eac9bbd316276e20aed999993653560"
+      },
+      "data": {
+        "hash": "0928bcd93ea477dd21d88de8208b35fc24d75222",
+        "url": "/sonolus/repository/0928bcd93ea477dd21d88de8208b35fc24d75222"
+      },
+      "audio": {
+        "hash": "ac1af2f312c0ab3c82ca999c6333a3d515452700",
+        "url": "/sonolus/repository/ac1af2f312c0ab3c82ca999c6333a3d515452700"
+      }
+    },
+    "particle": {
+      "name": "nr-particle-3",
+      "source": "https://untitledcharts.com",
+      "version": 3,
+      "title": "##LOCALIZE:{\"en\":\"Particle v3\",\"ko\":\"파티클 v3\"}",
+      "subtitle": "",
+      "author": "Hyeon2#7895",
+      "tags": [
+        {
+          "title": "V3",
+          "icon": "particle"
+        }
+      ],
+      "thumbnail": {
+        "hash": "55a52bcd62b9d39533911ac26fc7f7e2417e2063",
+        "url": "/sonolus/repository/55a52bcd62b9d39533911ac26fc7f7e2417e2063"
+      },
+      "data": {
+        "hash": "cc8e4a52496ae037204c4f88bde043e6c33fefa9",
+        "url": "/sonolus/repository/cc8e4a52496ae037204c4f88bde043e6c33fefa9"
+      },
+      "texture": {
+        "hash": "d7ff6d8f4e1d585c554e6efb53cd8dfcdf0609be",
+        "url": "/sonolus/repository/d7ff6d8f4e1d585c554e6efb53cd8dfcdf0609be"
+      }
+    },
+    "thumbnail": {
+      "hash": "3f4ea203397077a68f01188d6528c8d02fec692e",
+      "url": "/sonolus/repository/3f4ea203397077a68f01188d6528c8d02fec692e"
+    },
+    "playData": {
+      "hash": "02213c35e268469a7efd5761759b5756d84a90a2",
+      "url": "/sonolus/repository/02213c35e268469a7efd5761759b5756d84a90a2"
+    },
+    "watchData": {
+      "hash": "cc0af05620d9bd4d3c5847cb618b5244e4e225d1",
+      "url": "/sonolus/repository/cc0af05620d9bd4d3c5847cb618b5244e4e225d1"
+    },
+    "previewData": {
+      "hash": "02cc7179521e67568a1413ad790f4ec46f57e2ac",
+      "url": "/sonolus/repository/02cc7179521e67568a1413ad790f4ec46f57e2ac"
+    },
+    "tutorialData": {
+      "hash": "dca3c47eef036d16c9b367ec2c6dafa0ba748bc7",
+      "url": "/sonolus/repository/dca3c47eef036d16c9b367ec2c6dafa0ba748bc7"
+    },
+    "rom": {
+      "hash": "cada12f9f311b8e5b8cfe1f742c9a5cb2a625cf4",
+      "url": "/sonolus/repository/cada12f9f311b8e5b8cfe1f742c9a5cb2a625cf4"
+    },
+    "configuration": {
+      "hash": "b3b2f31f29eb7039b5b9d9bccd239ea4e820135a",
+      "url": "/sonolus/repository/b3b2f31f29eb7039b5b9d9bccd239ea4e820135a"
+    }
+  },
+  "useSkin": {
+    "useDefault": true
+  },
+  "useBackground": {
+    "useDefault": false,
+    "item": {
+      "name": "configured",
+      "source": "https://untitledcharts.com",
+      "version": 2,
+      "title": "プロセカV3",
+      "subtitle": "設定で背景を選択してください。",
+      "author": "Burrito#1000",
+      "tags": [],
+      "thumbnail": {
+        "hash": "7251da5d2a8c50251ade1ebc4bb0a9d6573ed9c0",
+        "url": "/sonolus/repository/7251da5d2a8c50251ade1ebc4bb0a9d6573ed9c0"
+      },
+      "data": {
+        "hash": "e828a817166aa4c81edfbfe8f8b38ad3fbb2e567",
+        "url": "/sonolus/repository/e828a817166aa4c81edfbfe8f8b38ad3fbb2e567"
+      },
+      "image": {
+        "hash": "1c249c45e500a4844225c17390d0ec6cdd1e2882",
+        "url": "/sonolus/repository/1c249c45e500a4844225c17390d0ec6cdd1e2882"
+      },
+      "configuration": {
+        "hash": "8fe90c912d7fd00faa990029ff654846456aa6cd",
+        "url": "/sonolus/repository/8fe90c912d7fd00faa990029ff654846456aa6cd"
+      }
+    }
+  },
+  "useEffect": {
+    "useDefault": true
+  },
+  "useParticle": {
+    "useDefault": true
+  }
+}

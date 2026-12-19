@@ -17,7 +17,7 @@ GitHub Pages is read-only. Use the Render deployment below to submit charts from
 
 ## Deploy the chart submission server
 
-The Render service serves the existing charts and assets, accepts chart submissions, and stores submitted files and metadata in Cloudflare R2. Render's free instance disk is not used for persistent data.
+The Render service serves shared assets, accepts chart submissions, and stores submitted files and metadata in Cloudflare R2. Render's free instance disk is not used for persistent data.
 
 1. Create a Cloudflare R2 bucket and an API token with read/write access to that bucket.
 2. In Render, create a **Blueprint** from this repository and set the following environment variables for the web service:
@@ -36,7 +36,7 @@ The first request after a free Render instance sleeps may take longer while it s
 ## Export notes
 
 - The archive contains Sonolus server data under `sonolus/`.
-- The level list contains 8 chart entries.
-- The export includes all 85 binary repository assets referenced by its metadata.
-- The `engines` collection is empty. The charts reference the external engine `NextRUSH_P` (version 13), which is not included in this export; gameplay requires that engine to be available and compatible in Sonolus.
-- The original exported server files are kept as provided. The dynamic API adds submissions without modifying the existing 8 charts.
+- The eight original chart entries and their chart-only files have been removed. The level list starts empty and can be populated by authenticated Sonolus submissions on Render.
+- Shared skin, background, effect, particle, and engine assets remain available for new charts.
+- The `engines` collection is empty. New charts use the embedded `NextRUSH_P` engine (version 13); gameplay requires a compatible engine to be available in Sonolus.
+- Shared exported server files remain available. Only the eight original charts and their chart-only files were removed.

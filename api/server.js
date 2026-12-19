@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -90,9 +90,7 @@ export function createServer({ env = process.env, store, sonolusDirectory = DEFA
     /\/+$/,
     '',
   )
-  const template = JSON.parse(
-    readFileSync(join(sonolusDirectory, 'levels/UnCh-334e2d71b0d64ff3af76869871d9af1d'), 'utf8'),
-  )
+  const template = JSON.parse(readFileSync(join(API_DIRECTORY, 'default-level.json'), 'utf8'))
   const staticLevelList = JSON.parse(readFileSync(join(sonolusDirectory, 'levels/list'), 'utf8'))
   const sonolus = new Sonolus({
     address,
@@ -206,11 +204,11 @@ export function createServer({ env = process.env, store, sonolusDirectory = DEFA
         tags: [],
       },
       tags: [],
-      engine: template.item.engine,
-      useSkin: template.item.useSkin,
-      useBackground: template.item.useBackground,
-      useEffect: template.item.useEffect,
-      useParticle: template.item.useParticle,
+      engine: template.engine,
+      useSkin: template.useSkin,
+      useBackground: template.useBackground,
+      useEffect: template.useEffect,
+      useParticle: template.useParticle,
       cover: srl(pending.hashes.cover),
       bgm: srl(pending.hashes.bgm),
       data: srl(pending.hashes.data),
@@ -259,10 +257,10 @@ export function createServer({ env = process.env, store, sonolusDirectory = DEFA
     try {
       const record = await store.getJson(`levels/${req.params.name}.json`)
       if (record) return res.json(record.detail)
-      return res.sendFile(join(sonolusDirectory, 'levels', req.params.name), (error) => {
-        if (!error) return
-        if (error.code === 'ENOENT') return res.sendStatus(404)
-        next(error)
+      const filePath = join(sonolusDirectory, 'levels', req.params.name)
+      if (!existsSync(filePath)) return res.sendStatus(404)
+      return res.sendFile(filePath, (error) => {
+        if (error) next(error)
       })
     } catch (error) {
       next(error)
@@ -275,10 +273,10 @@ export function createServer({ env = process.env, store, sonolusDirectory = DEFA
     try {
       const data = await store.getBuffer(`repository/${req.params.hash}`)
       if (data) return res.type('application/octet-stream').send(data)
-      return res.sendFile(join(sonolusDirectory, 'repository', req.params.hash), (error) => {
-        if (!error) return
-        if (error.code === 'ENOENT') return res.sendStatus(404)
-        next(error)
+      const filePath = join(sonolusDirectory, 'repository', req.params.hash)
+      if (!existsSync(filePath)) return res.sendStatus(404)
+      return res.sendFile(filePath, (error) => {
+        if (error) next(error)
       })
     } catch (error) {
       next(error)
