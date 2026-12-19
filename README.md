@@ -9,7 +9,9 @@ This repository contains the static Sonolus server data exported in `TeamDC.scp`
 3. The included workflow deploys the repository contents to GitHub Pages after a push to `main`.
 4. After deployment, use this server URL in Sonolus:
 
-   `https://siri09202-arch.github.io/TeamDC/sonolus`
+   `https://siri09202-arch.github.io/TeamDC/`
+
+   Sonolus adds `/sonolus/info` automatically, so do not enter `/sonolus` manually.
 
 ## Important notes about this export
 
