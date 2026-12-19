@@ -35,3 +35,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published Sonolus data
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base_url="${PAGE_URL%/}"
+          curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors \
+            "$base_url/sonolus/info" | jq -e '.title == "TeamDC"'
+          levels="$(curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors \
+            "$base_url/sonolus/levels/list")"
+          echo "$levels" | jq -e '.items | length == 0'
+          skins="$(curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors \
+            "$base_url/sonolus/skins/list")"
+          asset_path="$(echo "$skins" | jq -er '.items[0].data.url')"
+          curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors \
+            "$base_url$asset_path" -o /dev/null
