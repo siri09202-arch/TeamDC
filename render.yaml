@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: teamdc-sonolus-api
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix api ci
+    startCommand: npm --prefix api start
+    healthCheckPath: /health
+    envVars:
+      - key: R2_ENDPOINT
+        sync: false
+      - key: R2_BUCKET_NAME
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: SONOLUS_ALLOWED_USER_IDS
+        sync: false
